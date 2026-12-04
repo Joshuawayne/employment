@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263A36">
+<title>Career Connect — Find your next chapter</title>
+<link rel="icon" href="career-connect-icon.png" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#263A36;--moss:#526B60;--sage:#A9B7A5;--sand:#D8CBB8;--paper:#F3EFE7;--clay:#B68C67;--ink:#263A36;--muted:#6d7b70;--line:rgba(38,58,54,.16);--serif:Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.mono{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.13em;font-size:10px}.wrap{width:min(1220px,calc(100% - 64px));margin:auto}.topbar{position:fixed;z-index:20;top:0;left:0;width:100%;padding:20px 0;mix-blend-mode:normal;transition:.3s;background:rgba(243,239,231,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(38,58,54,.08)}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.05em;font-size:18px}.brand img{width:38px;height:38px;border-radius:11px;object-fit:cover}.navlinks{display:flex;align-items:center;gap:28px;font-size:12px;color:#52645b}.navlinks a:hover{color:var(--clay)}.navcta{padding:12px 17px;background:var(--forest);color:var(--paper);border-radius:3px;font-size:11px;letter-spacing:.04em}.menu{display:none;background:none;border:0;color:var(--forest);font-size:22px}
+.hero{min-height:850px;padding:150px 0 80px;background:var(--paper);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,rgba(169,183,165,.34),transparent 68%);right:-80px;top:80px}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:28px;position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--moss);margin-bottom:26px}.eyebrow:before{content:"";width:30px;height:1px;background:var(--clay)}h1,h2,h3,p{margin-top:0}h1{font:800 clamp(58px,7.5vw,108px)/.93 Manrope,sans-serif;letter-spacing:-.085em;margin-bottom:26px;max-width:690px}h1 em{font-family:var(--serif);font-weight:400;color:var(--moss);letter-spacing:-.07em}.hero-copy{max-width:480px;color:#68776e;font-size:16px;line-height:1.8}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:34px}.btn{display:inline-flex;align-items:center;gap:18px;padding:16px 21px;background:var(--forest);color:var(--paper);border:1px solid var(--forest);font-size:12px;transition:.25s}.btn:hover{background:var(--clay);border-color:var(--clay);transform:translateY(-3px)}.textlink{font-size:12px;border-bottom:1px solid var(--clay);padding-bottom:5px}.hero-meta{display:flex;gap:32px;margin-top:60px;color:#78857b}.hero-meta strong{display:block;color:var(--forest);font-size:18px;letter-spacing:-.04em}.hero-meta span{font-size:10px}.hero-art{height:570px;position:relative;display:flex;align-items:center;justify-content:center}.art-halo{position:absolute;width:440px;height:440px;border-radius:50%;background:var(--sage);opacity:.34}.avatar-frame{position:absolute;inset:15px 0 0;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none}.avatar-frame canvas{width:100%;height:100%;display:block}.desk{position:absolute;z-index:5;bottom:88px;left:4%;width:92%;height:150px;background:linear-gradient(180deg,#b68c67,#9b7454);border-radius:6px 6px 2px 2px;box-shadow:0 22px 30px #263a3622;transform:perspective(600px) rotateX(3deg)}.desk:after{content:"";position:absolute;left:7%;right:7%;top:100%;height:90px;background:linear-gradient(90deg,#9b7454,#b68c67);clip-path:polygon(5% 0,95% 0,91% 100%,9% 100%)}.paper{position:absolute;z-index:6;width:112px;height:145px;background:#fffdf8;border:1px solid #d9d1c5;box-shadow:0 8px 18px #263a3622;padding:13px 10px;transform:rotate(-12deg);bottom:28px;left:6%}.paper:before{content:"APPLICATION";font:8px "DM Mono";color:#7c887d}.paper:after{content:"";display:block;height:65px;margin-top:12px;background:repeating-linear-gradient(to bottom,#d5d9d0 0 1px,transparent 1px 12px)}.paper.p2{left:28%;bottom:5px;transform:rotate(10deg);width:90px;height:120px}.paper.p3{right:4%;left:auto;bottom:20px;transform:rotate(15deg);width:96px;height:130px}.desk-note{position:absolute;z-index:7;right:7%;bottom:170px;background:var(--paper);padding:10px 14px;font:9px "DM Mono";letter-spacing:.1em;transform:rotate(3deg);box-shadow:0 8px 20px #263a3620}.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#78857b}.scroll-cue i{height:36px;width:1px;background:var(--clay);display:block;animation:scrollline 1.5s infinite}@keyframes scrollline{0%,100%{transform:scaleY(.45);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+section{position:relative}.transition{background:var(--forest);color:var(--paper);min-height:660px;display:flex;align-items:center;overflow:hidden}.transition .wrap{position:relative;z-index:2}.section-index{color:var(--sage);margin-bottom:26px}.wordstage{font:800 clamp(62px,12vw,168px)/.84 Manrope;letter-spacing:-.1em;position:relative;white-space:nowrap}.wordstage .old{display:block;color:#718278;position:relative}.wordstage .old:after{content:"";position:absolute;left:0;right:8%;top:50%;height:4px;background:var(--clay);transform:rotate(-7deg)}.wordstage .new{display:block;color:var(--paper);margin-left:14vw}.wordstage .new span{color:var(--clay)}.transition-caption{max-width:390px;margin:42px 0 0 auto;color:#bdc8bc;font-size:14px;line-height:1.8}.jump-mark{position:absolute;right:9%;top:12%;font-size:80px;color:var(--clay);animation:bounce 2s ease-in-out infinite}@keyframes bounce{50%{transform:translateY(-22px) rotate(9deg)}}
+.motto{min-height:660px;display:grid;place-items:center;text-align:center;background:var(--paper);overflow:hidden}.motto:before,.motto:after{content:"";position:absolute;border:1px solid var(--sand);border-radius:50%;width:520px;height:520px;opacity:.5}.motto:after{width:680px;height:680px}.motto-inner{position:relative;z-index:1}.motto h2{font:600 clamp(48px,8vw,106px)/1.02 Manrope;letter-spacing:-.08em;max-width:900px;margin:22px auto}.motto h2 em{font-family:var(--serif);color:var(--clay);font-weight:400}.motto p{color:#78857b;font-size:13px}
+.jobs{background:#e6e8de;padding:130px 0 140px;overflow:hidden}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:58px}.section-head h2{font:700 clamp(42px,6vw,76px)/.98 Manrope;letter-spacing:-.075em;max-width:620px;margin:14px 0 0}.section-head p{max-width:310px;color:#6d7b70;font-size:13px;line-height:1.8;margin:0}.jobgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.job{background:var(--paper);padding:27px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;border:1px solid transparent}.job:hover{transform:translateY(-8px);border-color:var(--clay);box-shadow:0 20px 40px #263a3610}.job-top{display:flex;justify-content:space-between;align-items:center}.job-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e0e6dc;color:var(--forest);font-size:17px}.job h3{font:700 22px Manrope;letter-spacing:-.05em;margin:22px 0 9px}.job p{color:#748077;font-size:12px;line-height:1.7}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font:9px "DM Mono";border:1px solid #d5d9d0;padding:6px 8px;color:#627267}.job-foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:11px}.job-foot b{color:var(--moss);font-weight:600}.arrow{font-size:19px}
+.about{background:var(--forest);color:var(--paper);padding:140px 0;overflow:hidden}.about-word{position:absolute;top:18px;left:50%;transform:translateX(-50%);font:800 clamp(110px,21vw,290px)/1 Manrope;letter-spacing:-.12em;color:#ffffff0a;white-space:nowrap;pointer-events:none}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative;z-index:1}.about h2{font:700 clamp(44px,6vw,76px)/.98 Manrope;letter-spacing:-.08em;margin:18px 0 25px}.about h2 em{font-family:var(--serif);font-weight:400;color:var(--sage)}.about p{color:#b9c5b9;font-size:14px;line-height:1.9;max-width:470px}.features{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:40px}.feature{border-top:1px solid #ffffff2c;padding-top:15px}.feature strong{font:600 17px Manrope;display:block;margin-bottom:8px}.feature span{font-size:11px;color:#aab8ac;line-height:1.6}.about-visual{height:440px;position:relative;display:grid;place-items:center}.about-ring{width:340px;height:340px;border:1px solid #a9b7a566;border-radius:50%;position:absolute}.about-ring:before,.about-ring:after{content:"";position:absolute;inset:24px;border:1px solid #a9b7a544;border-radius:50%}.about-ring:after{inset:60px}.about-stat{position:absolute;background:var(--paper);color:var(--forest);padding:18px 20px;box-shadow:0 15px 35px #0002}.about-stat strong{font:800 29px Manrope;display:block;letter-spacing:-.06em}.about-stat span{font:9px "DM Mono";color:#77867b}.stat1{top:30px;left:0}.stat2{right:0;bottom:40px}.orbit-dot{position:absolute;width:12px;height:12px;background:var(--clay);border-radius:50%;top:32px;right:85px;box-shadow:0 0 0 10px #b68c6722}
+.cards-section{background:var(--sand);padding:130px 0 150px;overflow:hidden}.cards-section .section-head{margin-bottom:50px}.cards-stage{height:530px;position:relative;display:grid;place-items:center}.cards-orbit{position:absolute;width:480px;height:480px;border:1px solid #263a3630;border-radius:50%;animation:spin 24s linear infinite}.cards-orbit:before{content:"";position:absolute;inset:45px;border:1px dashed #263a3628;border-radius:50%}@keyframes spin{to{transform:rotate(360deg)}}.flash{position:absolute;width:235px;min-height:250px;background:var(--paper);padding:22px;box-shadow:0 18px 35px #263a3620;transition:.3s;cursor:pointer}.flash:nth-child(2){transform:translate(-270px,-90px) rotate(-9deg)}.flash:nth-child(3){transform:translate(265px,-80px) rotate(8deg)}.flash:nth-child(4){transform:translate(0,180px) rotate(-3deg)}.flash:hover{z-index:5!important;transform:translateY(-12px) rotate(0)!important}.flash .mono{color:var(--clay)}.flash h3{font:700 20px Manrope;letter-spacing:-.05em;margin:22px 0 10px}.flash p{font-size:11px;color:#6f7c72;line-height:1.7}.flash .tinyline{border-top:1px solid var(--line);padding-top:12px;margin-top:15px;font:9px "DM Mono";color:var(--moss)}.center-orb{width:175px;height:175px;border-radius:50%;background:var(--moss);border:10px solid #dce0d4;position:relative;z-index:2;display:grid;place-items:center;color:var(--paper);font:800 21px Manrope;letter-spacing:-.06em;text-align:center;box-shadow:0 20px 50px #263a362b}.center-orb small{display:block;font:9px "DM Mono";letter-spacing:.13em;color:#d5dfd2}
+.cta{background:var(--paper);padding:120px 0;text-align:center}.cta h2{font:700 clamp(48px,8vw,100px)/.95 Manrope;letter-spacing:-.09em;max-width:900px;margin:20px auto 26px}.cta h2 em{font-family:var(--serif);font-weight:400;color:var(--clay)}.cta p{color:#758278;font-size:13px}.footer{background:var(--forest);color:var(--paper);padding:36px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer small{font-size:10px;color:#a9b7a5}.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:translateY(0)}.job:nth-child(2){transition-delay:.08s}.job:nth-child(3){transition-delay:.16s}
+@media(max-width:850px){.wrap{width:min(100% - 36px,650px)}.navlinks{display:none}.menu{display:block}.navlinks.open{display:flex;position:absolute;top:72px;left:18px;right:18px;background:var(--paper);padding:22px;flex-direction:column;align-items:flex-start;border:1px solid var(--line)}.hero{padding-top:120px;min-height:auto}.hero-grid{grid-template-columns:1fr}.hero-art{height:470px;margin-top:10px}.hero h1{font-size:clamp(56px,14vw,92px)}.hero-meta{margin-top:38px}.section-head{display:block}.section-head p{margin-top:22px}.jobgrid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:20px}.about-visual{height:360px}.about-word{top:50px}.cards-stage{height:620px}.cards-orbit{width:330px;height:330px}.flash{width:190px;min-height:210px;padding:16px}.flash:nth-child(2){transform:translate(-130px,-160px) rotate(-8deg)}.flash:nth-child(3){transform:translate(130px,-160px) rotate(8deg)}.flash:nth-child(4){transform:translate(0,165px) rotate(-3deg)}.center-orb{width:130px;height:130px;font-size:17px}.transition{min-height:550px}.wordstage{font-size:clamp(56px,13vw,110px)}.wordstage .new{margin-left:5vw}.transition-caption{margin-top:32px}.footer-row{flex-direction:column;align-items:flex-start}}
+@media(max-width:520px){.wrap{width:calc(100% - 32px)}.brand{font-size:16px}.hero-art{height:390px}.art-halo{width:300px;height:300px}.desk{bottom:60px;height:105px}.desk:after{height:60px}.paper{width:75px;height:100px;bottom:15px}.paper:after{height:38px}.paper.p2{width:68px;height:90px}.paper.p3{width:68px;height:95px}.desk-note{bottom:125px;font-size:7px}.hero-meta{gap:18px}.hero-meta strong{font-size:15px}.hero-meta span{font-size:9px}.jobgrid{grid-template-columns:1fr}.job{min-height:230px}.jobs,.about,.cards-section{padding:90px 0}.motto{min-height:530px}.motto:before{width:320px;height:320px}.motto:after{width:420px;height:420px}.about-visual{height:300px}.about-ring{width:260px;height:260px}.stat1{top:10px}.stat2{bottom:10px}.features{gap:18px}.cards-stage{height:600px}.flash{width:160px;min-height:195px}.flash h3{font-size:16px}.flash p{font-size:10px}.flash:nth-child(2){transform:translate(-88px,-165px) rotate(-8deg)}.flash:nth-child(3){transform:translate(88px,-165px) rotate(8deg)}.flash:nth-child(4){transform:translate(0,165px) rotate(-3deg)}.center-orb{width:112px;height:112px;font-size:14px}.cards-orbit{width:270px;height:270px}.wordstage{font-size:14vw}.transition-caption{font-size:12px}.cta{padding:90px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---- Login + job listings ---- */
+:where(button,a,[role=button],input):focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.navright{display:flex;align-items:center;gap:22px}
+.authzone{display:flex;align-items:center;gap:10px}
+.authbtn{padding:11px 18px;border:1px solid var(--forest);background:transparent;color:var(--forest);border-radius:3px;font-size:11px;letter-spacing:.04em;font-weight:600;transition:.2s}
+.authbtn:hover{background:var(--forest);color:var(--paper)}
+.userchip{display:flex;align-items:center;gap:9px;font-size:12px;color:#52645b}
+.userchip i{width:30px;height:30px;border-radius:50%;background:var(--forest);color:var(--paper);display:grid;place-items:center;font:700 12px Manrope;font-style:normal}
+.linkbtn{background:none;border:0;color:var(--moss);font-size:11px;text-decoration:underline;padding:4px}
+.job{cursor:pointer}
+.job-foot .jobcount{font-weight:700}
+.job-foot .arrow{transition:transform .25s}
+.job:hover .arrow,.job:focus-visible .arrow{transform:translate(3px,-3px)}
+html.locked{overflow:hidden}
+dialog{border:0;padding:0;color:var(--ink);font-family:"DM Sans",sans-serif}
+dialog::backdrop{background:rgba(38,58,54,.55);backdrop-filter:blur(3px)}
+.xbtn{background:none;border:1px solid var(--line);width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;color:var(--forest);flex:none}
+.xbtn:hover{background:var(--forest);color:var(--paper)}
+/* login dialog */
+.authdlg{width:min(430px,calc(100% - 32px));background:var(--paper);border:1px solid var(--line);border-radius:4px;margin:auto;padding:30px 30px 26px}
+.authdlg[open]{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.auth-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.authdlg h2{font:700 30px/1.05 Manrope;letter-spacing:-.06em;margin:0}
+.authdlg .sub{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 18px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:11px 0;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--forest);border-bottom-color:var(--clay)}
+.field{display:block;margin-bottom:14px}.field[hidden]{display:none}
+.field span{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:13px 14px;border:1px solid #cfd4c8;background:#fbf9f4;font:inherit;font-size:14px;color:var(--ink);border-radius:3px}
+.field input:focus{outline:2px solid var(--clay);outline-offset:1px;border-color:var(--clay)}
+.pwrow{position:relative}.pwrow input{padding-right:62px}
+.pwrow button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:11px;font-weight:600;color:var(--moss);padding:8px}
+.autherr{min-height:18px;font-size:12px;color:#a0452d;margin:0 0 10px}
+.authdlg .btn{width:100%;justify-content:center}
+.authnote{font-size:11px;color:#758278;line-height:1.6;margin:14px 0 0;text-align:center}
+/* jobs drawer */
+.drawer{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;max-height:100%;width:min(580px,100%);height:100%;background:var(--paper);border-left:1px solid var(--line)}
+.drawer[open]{display:flex;flex-direction:column;animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:28px 30px 22px;background:var(--forest);color:var(--paper)}
+.drawer-head .mono{color:var(--sage)}
+.drawer-head h2{font:700 clamp(28px,5vw,38px)/1 Manrope;letter-spacing:-.06em;margin:10px 0 6px}
+.drawer-head p{margin:0;font-size:13px;color:#c9d3c6}
+.drawer-head .xbtn{border-color:#ffffff40;color:var(--paper)}
+.drawer-head .xbtn:hover{background:var(--paper);color:var(--forest)}
+.drawer-body{flex:1;overflow:auto;padding:22px 30px 40px;display:grid;gap:14px;align-content:start;background:#e6e8de}
+.listing{background:var(--paper);border:1px solid transparent;padding:22px}
+.listing:hover{border-color:var(--sand)}
+.listing h3{font:700 20px/1.15 Manrope;letter-spacing:-.04em;margin:0 0 4px}
+.listing .co{font-size:13px;color:var(--moss);margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-size:11px;padding:5px 9px;background:#e0e6dc;color:var(--forest);border-radius:20px}
+.listing p.sum{font-size:13px;line-height:1.7;color:#4c5d54;margin:0 0 12px}
+.listing-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.listing-foot small{font-size:11px;color:var(--muted)}
+.applybtn{padding:11px 18px;background:var(--forest);color:var(--paper);border:1px solid var(--forest);font-size:12px;font-weight:600;border-radius:3px;transition:.2s;display:inline-block}
+.applybtn:hover{background:var(--moss);border-color:var(--moss)}
+.applybtn.done{background:transparent;color:var(--moss);border-color:var(--sage);cursor:default}
+.emptyjobs{padding:40px 10px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:850px){.navright{gap:12px}.authbtn{padding:9px 14px}.userchip .uname{display:none}}
+@media(max-width:520px){.drawer-head,.drawer-body{padding-left:20px;padding-right:20px}.authdlg{padding:24px 20px 20px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#home"><img src="career-connect-icon.png" alt="">career connect<span style="color:var(--clay)">.</span></a>
+<div class="navright">
+<nav class="navlinks" id="navlinks"><a href="#story">OUR STORY</a><a href="#jobs">EXPLORE JOBS</a><a href="#about">HOW IT WORKS</a><a href="#cards">CAREER CARDS</a><a class="navcta" href="#jobs">Find your path ↗</a></nav>
+<button class="menu" id="menu" aria-label="Toggle menu">☰</button>
+<div class="authzone" id="authzone"></div>
+</div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow mono">A clearer way forward · Career Connect</div>
+<h1>Your next<br>chapter starts <em>here.</em></h1>
+<p class="hero-copy">The search for work can feel like a full-time job. Career Connect brings opportunities, practical guidance and a little more hope into one place.</p>
+<div class="hero-actions"><a class="btn" href="#jobs">Explore opportunities <span>↗</span></a><a class="textlink" href="#story">See how it works ↓</a></div>
+<div class="hero-meta"><div><strong>One place</strong><span>to discover work</span></div><div><strong>Clear steps</strong><span>to move forward</span></div><div><strong>More hope</strong><span>for what comes next</span></div></div>
+</div>
+<div class="hero-art"><div class="art-halo"></div><div class="avatar-frame" id="avatarHero"><canvas id="avatarCanvas" aria-label="3D Career Connect avatar"></canvas></div><div class="desk"></div><div class="paper"></div><div class="paper p2"></div><div class="paper p3"></div><div class="desk-note">APPLICATION IN PROGRESS<br>TAKE A BREATH. KEEP GOING.</div></div>
+</div><div class="scroll-cue mono"><i></i>SCROLL TO MOVE FORWARD</div></section>
+<section class="transition" id="story"><div class="wrap"><div class="section-index mono">01 / A different direction</div><div class="wordstage"><span class="old">UNEMPLOYMENT</span><span class="new">EMP<span>LOY</span>MENT</span></div><p class="transition-caption">A difficult season does not define your future. Let’s turn the search into a series of small, confident next steps.</p></div><div class="jump-mark">↗</div></section>
+<section class="motto"><div class="motto-inner reveal"><div class="mono" style="color:var(--moss)">02 / The possibility</div><h2>Your dream job<br>might be <em>here.</em></h2><p>One opportunity can change the direction of everything.</p></div></section>
+<section class="jobs" id="jobs"><div class="wrap"><div class="section-head reveal"><div><div class="mono" style="color:var(--moss)">03 / Find your fit</div><h2>Good work begins<br>with a <em style="font-family:Georgia;color:var(--clay)">first step.</em></h2></div><p>Explore a few career paths, understand what employers look for, and get a clearer picture of where to begin.</p></div>
+<div class="jobgrid">
+<article class="job reveal" data-cat="digital" role="button" tabindex="0" aria-haspopup="dialog"><div><div class="job-top"><span class="mono">01 / DIGITAL</span><span class="job-icon">✳</span></div><h3>Digital Marketer</h3><p>Help brands connect with people through thoughtful campaigns and useful content.</p><div class="tags"><span class="tag">Communication</span><span class="tag">Analytics</span><span class="tag">Creativity</span></div></div><div class="job-foot"><b>Typical entry: Portfolio + skills</b><span class="arrow">↗</span></div></article>
+<article class="job reveal" data-cat="web" role="button" tabindex="0" aria-haspopup="dialog"><div><div class="job-top"><span class="mono">02 / TECHNOLOGY</span><span class="job-icon">⌘</span></div><h3>Web Developer</h3><p>Build accessible, useful websites and digital experiences for real people.</p><div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">Problem solving</span></div></div><div class="job-foot"><b>Typical entry: Projects + skills</b><span class="arrow">↗</span></div></article>
+<article class="job reveal" data-cat="admin" role="button" tabindex="0" aria-haspopup="dialog"><div><div class="job-top"><span class="mono">03 / OPERATIONS</span><span class="job-icon">↗</span></div><h3>Administrative Assistant</h3><p>Keep teams organised through clear communication and reliable coordination.</p><div class="tags"><span class="tag">Organisation</span><span class="tag">Office tools</span><span class="tag">Accuracy</span></div></div><div class="job-foot"><b>Typical entry: CV + experience</b><span class="arrow">↗</span></div></article>
+<article class="job reveal" data-cat="finance" role="button" tabindex="0" aria-haspopup="dialog"><div><div class="job-top"><span class="mono">04 / FINANCE</span><span class="job-icon">◌</span></div><h3>Accounts Assistant</h3><p>Support accurate records, invoices and day-to-day financial processes.</p><div class="tags"><span class="tag">Numeracy</span><span class="tag">Excel</span><span class="tag">Attention to detail</span></div></div><div class="job-foot"><b>Typical entry: Training + numeracy</b><span class="arrow">↗</span></div></article>
+<article class="job reveal" data-cat="support" role="button" tabindex="0" aria-haspopup="dialog"><div><div class="job-top"><span class="mono">05 / PEOPLE</span><span class="job-icon">✧</span></div><h3>Customer Support</h3><p>Help customers solve problems and feel confident using a service.</p><div class="tags"><span class="tag">Empathy</span><span class="tag">Communication</span><span class="tag">Patience</span></div></div><div class="job-foot"><b>Typical entry: People skills</b><span class="arrow">↗</span></div></article>
+<article class="job reveal" data-cat="design" role="button" tabindex="0" aria-haspopup="dialog"><div><div class="job-top"><span class="mono">06 / CREATIVE</span><span class="job-icon">✳</span></div><h3>Graphic Designer</h3><p>Turn ideas into clear visual stories across digital and print media.</p><div class="tags"><span class="tag">Design tools</span><span class="tag">Visual thinking</span><span class="tag">Portfolio</span></div></div><div class="job-foot"><b>Typical entry: Portfolio</b><span class="arrow">↗</span></div></article>
+</div><p class="mono" style="color:#758278;margin:28px 0 0">CAREER EXAMPLES · REQUIREMENTS VARY BY EMPLOYER</p></div></section>
+<section class="about" id="about"><div class="about-word">EMPLOYED</div><div class="wrap about-grid"><div class="reveal"><div class="mono" style="color:var(--sage)">04 / More than a job board</div><h2>Less guesswork.<br><em>More direction.</em></h2><p>Career Connect is designed to make the job search feel less overwhelming. Instead of leaving you to piece everything together, it brings job discovery and practical application guidance into one simple experience.</p><div class="features"><div class="feature"><strong>Discover</strong><span>Browse roles and understand what each one involves.</span></div><div class="feature"><strong>Prepare</strong><span>See the skills and documents commonly requested.</span></div><div class="feature"><strong>Apply</strong><span>Follow clear steps so you know what to do next.</span></div><div class="feature"><strong>Grow</strong><span>Keep learning and building confidence along the way.</span></div></div></div>
+<div class="about-visual reveal"><div class="about-ring"></div><div class="orbit-dot"></div><div class="about-stat stat1"><strong>01 → 02 → 03</strong><span>SMALL STEPS. REAL PROGRESS.</span></div><div class="about-stat stat2"><strong>Your next</strong><span>CHAPTER IS STILL UNWRITTEN</span></div></div></div></section>
+<section class="cards-section" id="cards"><div class="wrap"><div class="section-head reveal"><div><div class="mono" style="color:var(--moss)">05 / Your pocket guide</div><h2>Know the role.<br>Make your <em style="font-family:Georgia;color:var(--clay)">move.</em></h2></div><p>Tap a card to turn it over. Each one gives you a quick snapshot of a career path and the steps that can help you pursue it.</p></div>
+<div class="cards-stage">
+<div class="cards-orbit"></div>
+<article class="flash" tabindex="0" role="button" aria-label="Flip digital marketer career card"><div class="mono">CAREER CARD / 01</div><h3>Digital Marketer</h3><p>Build campaign, content and analytics skills. Create a small portfolio showing how you think and communicate.</p><div class="tinyline">NEXT STEP ↗ TAKE A FREE INTRO COURSE</div></article>
+<article class="flash" tabindex="0" role="button" aria-label="Flip web developer career card"><div class="mono">CAREER CARD / 02</div><h3>Web Developer</h3><p>Learn HTML, CSS and JavaScript. Build two or three small projects and publish them in a portfolio.</p><div class="tinyline">NEXT STEP ↗ BUILD A PROJECT</div></article>
+<article class="flash" tabindex="0" role="button" aria-label="Flip customer support career card"><div class="mono">CAREER CARD / 03</div><h3>Customer Support</h3><p>Highlight listening, empathy and problem-solving. Prepare examples of how you helped someone.</p><div class="tinyline">NEXT STEP ↗ PRACTISE INTERVIEW ANSWERS</div></article>
+<div class="center-orb">CAREER<br>CONNECT<small>YOUR NEXT MOVE</small></div>
+</div><p class="mono" style="text-align:center;color:#65766a">SELECT A CARD TO REVEAL A SIMPLE APPLICATION CHECKLIST</p></div></section>
+<section class="cta"><div class="wrap reveal"><div class="mono" style="color:var(--moss)">A new chapter is closer than it feels</div><h2>Your future is worth<br>the <em>next step.</em></h2><p>Start exploring. Keep learning. Keep moving forward.</p><a class="btn" href="#home" style="margin-top:18px">Back to the beginning ↑</a></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><a class="brand" href="#home"><img src="career-connect-icon.png" alt="">career connect<span style="color:var(--clay)">.</span></a><small>© <span id="year"></span> CAREER CONNECT · YOUR NEXT CHAPTER STARTS HERE.</small><a class="mono" href="#home">BACK TO TOP ↑</a></div></footer>
+
+<dialog class="authdlg" id="authDlg" aria-labelledby="authTitle">
+  <div class="auth-head">
+    <div><h2 id="authTitle">Welcome back</h2><p class="sub" id="authSub">Log in to save roles and apply.</p></div>
+    <button class="xbtn" type="button" data-close aria-label="Close">&times;</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabLogin" aria-selected="true">Log in</button>
+    <button type="button" role="tab" id="tabSignup" aria-selected="false">Create account</button>
+  </div>
+  <form id="authForm" novalidate>
+    <label class="field" id="nameField" hidden><span>Full name</span><input id="fName" type="text" autocomplete="name"></label>
+    <label class="field"><span>Email</span><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label class="field"><span>Password</span><span class="pwrow"><input id="fPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button type="button" id="pwToggle">Show</button></span></label>
+    <p class="autherr" id="authErr" role="alert"></p>
+    <button class="btn" type="submit" id="authSubmit">Log in <span>↗</span></button>
+  </form>
+  <p class="authnote">Demo sign-in: your details stay in this browser only.</p>
+</dialog>
+
+<dialog class="drawer" id="jobsDlg" aria-labelledby="jobsTitle">
+  <div class="drawer-head">
+    <div><div class="mono">Available roles</div><h2 id="jobsTitle"></h2><p id="jobsCount"></p></div>
+    <button class="xbtn" type="button" data-close aria-label="Close job list">&times;</button>
+  </div>
+  <div class="drawer-body" id="jobsBody"></div>
+</dialog>
+<script src="jobs.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OBJLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/OBJLoader.js';
+import {MTLLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/MTLLoader.js';
+const canvas=document.getElementById('avatarCanvas');
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(32,1,.1,100);
+camera.position.set(0,1.2,6.8);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.setClearColor(0x000000,0);
+scene.add(new THREE.HemisphereLight(0xf3efe7,0x526b60,2.1));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,5,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0xa9b7a5,1.3);fill.position.set(-4,1,3);scene.add(fill);
+const root=new THREE.Group();scene.add(root);
+let model=null, clock=new THREE.Clock();
+const manager=new THREE.LoadingManager();
+const mtlLoader=new MTLLoader(manager);mtlLoader.setPath('./assets/avatar/');
+mtlLoader.load('HipHop_Hoodie.mtl',materials=>{
+ materials.preload();
+ const loader=new OBJLoader(manager);loader.setMaterials(materials);loader.setPath('./assets/avatar/');
+ loader.load('HipHop_Hoodie.obj',obj=>{
+   model=obj;
+   const box=new THREE.Box3().setFromObject(model);
+   const size=box.getSize(new THREE.Vector3());
+   const center=box.getCenter(new THREE.Vector3());
+   model.position.sub(center);
+   const scale=3.6/Math.max(size.x,size.y,size.z);
+   model.scale.setScalar(scale);
+   model.rotation.y=Math.PI;
+   root.add(model);
+ },undefined,()=>fallback());
+},undefined,()=>fallback());
+function fallback(){
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.62,32,24),new THREE.MeshStandardMaterial({color:0x526b60}));
+ head.position.y=.75;root.add(head);
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.72,.9,8,16),new THREE.MeshStandardMaterial({color:0x263a36}));
+ body.position.y=-.7;root.add(body);
+}
+function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);resize();
+let scrollT=0;
+window.addEventListener('scroll',()=>{const hero=document.querySelector('.hero').getBoundingClientRect();scrollT=Math.max(0,Math.min(1,(window.scrollY)/(window.innerHeight*2.4)));});
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();root.position.y=Math.sin(t*1.5)*.045+Math.sin(scrollT*Math.PI)*.22;root.rotation.y=Math.sin(t*.55)*.10+(scrollT>.15?.15:0);renderer.render(scene,camera)}
+animate();
+</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.job').forEach(el=>observer.observe(el));
+const flipDetails=[
+{title:'Digital Marketer',front:'Create a focused CV, add campaign examples, tailor your cover letter and apply through the employer’s official channel.',step:'APPLICATION STEPS ↗ CV · PORTFOLIO · COVER LETTER · APPLY'},
+{title:'Web Developer',front:'Show working projects, link your code repository, tailor your application and prepare to explain your decisions.',step:'APPLICATION STEPS ↗ PROJECTS · CV · TECH INTERVIEW'},
+{title:'Customer Support',front:'Prepare examples of customer care, conflict resolution and clear communication. Check language and shift requirements.',step:'APPLICATION STEPS ↗ CV · EXAMPLES · INTERVIEW'}
+];
+document.querySelectorAll('.flash').forEach((card,i)=>{let flipped=false;function flip(){flipped=!flipped;const d=flipDetails[i];card.innerHTML=flipped?`<div class="mono">APPLICATION GUIDE / 0${i+1}</div><h3>${d.title}</h3><p>${d.front}</p><div class="tinyline">${d.step}</div>`:`<div class="mono">CAREER CARD / 0${i+1}</div><h3>${d.title}</h3><p>${['Build campaign, content and analytics skills. Create a small portfolio showing how you think and communicate.','Learn HTML, CSS and JavaScript. Build two or three small projects and publish them in a portfolio.','Highlight listening, empathy and problem-solving. Prepare examples of how you helped someone.'][i]}</p><div class="tinyline">${['NEXT STEP ↗ TAKE A FREE INTRO COURSE','NEXT STEP ↗ BUILD A PROJECT','NEXT STEP ↗ PRACTISE INTERVIEW ANSWERS'][i]}</div>`}
+card.addEventListener('click',flip);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})});
+</script>
+
+<script>
+(function(){
+const JOBS=window.CC_JOBS||{};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let user=store.get('cc_user',null), applied=store.get('cc_applied',[]), pendingApply=null, currentCat=null, lastTrigger=null;
+const authDlg=$('authDlg'), jobsDlg=$('jobsDlg');
+
+/* scroll lock + close handlers for both dialogs */
+[authDlg,jobsDlg].forEach(d=>{
+  d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('[data-close]')) d.close(); });
+  d.addEventListener('close',()=>{ if(!document.querySelector('dialog[open]')) document.documentElement.classList.remove('locked'); });
+});
+const openDlg=d=>{ document.documentElement.classList.add('locked'); d.showModal(); };
+
+/* ---------- header auth zone ---------- */
+function renderAuth(){
+  const z=$('authzone');
+  if(user){
+    const first=(user.name||user.email.split('@')[0]).split(' ')[0];
+    z.innerHTML='<div class="userchip"><i aria-hidden="true">'+esc(first.charAt(0).toUpperCase())+'</i><span class="uname">Hi, '+esc(first)+'</span><button class="linkbtn" type="button" id="logoutBtn">Log out</button></div>';
+    $('logoutBtn').onclick=()=>{ user=null; store.del('cc_user'); renderAuth(); if(jobsDlg.open) renderJobs(currentCat); };
+  } else {
+    z.innerHTML='<button class="authbtn" type="button" id="loginBtn">Log in</button>';
+    $('loginBtn').onclick=()=>{ pendingApply=null; showAuth('login'); };
+  }
+}
+
+/* ---------- login dialog ---------- */
+let mode='login';
+function setMode(m, msg){
+  mode=m;
+  const login=m==='login';
+  $('tabLogin').setAttribute('aria-selected',login); $('tabSignup').setAttribute('aria-selected',!login);
+  $('nameField').hidden=login;
+  $('authTitle').textContent=login?'Welcome back':'Create your account';
+  $('authSub').textContent=msg||(login?'Log in to save roles and apply.':'It takes a minute. Then you can apply to roles.');
+  $('authSubmit').innerHTML=(login?'Log in':'Create account')+' <span>↗</span>';
+  $('fPass').autocomplete=login?'current-password':'new-password';
+  $('authErr').textContent='';
+}
+function showAuth(m,msg){ setMode(m,msg); if(!authDlg.open) openDlg(authDlg); }
+$('tabLogin').onclick=()=>setMode('login');
+$('tabSignup').onclick=()=>setMode('signup');
+$('pwToggle').onclick=()=>{ const p=$('fPass'),show=p.type==='password'; p.type=show?'text':'password'; $('pwToggle').textContent=show?'Hide':'Show'; };
+$('authForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('fName').value.trim(), email=$('fEmail').value.trim(), pass=$('fPass').value, err=$('authErr');
+  if(mode==='signup' && !name){ err.textContent='Please enter your name.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Please enter a valid email address.'; return; }
+  if(pass.length<6){ err.textContent='Password must be at least 6 characters.'; return; }
+  user={name: mode==='signup'?name:(user&&user.email===email?user.name:''), email};
+  store.set('cc_user',user);
+  $('authForm').reset(); $('fPass').type='password'; $('pwToggle').textContent='Show';
+  authDlg.close(); renderAuth();
+  if(pendingApply){ const p=pendingApply; pendingApply=null; doApply(p.id,p.url); }
+  if(jobsDlg.open) renderJobs(currentCat);
+});
+
+/* ---------- jobs drawer ---------- */
+function jobId(cat,i,j){ return j.id||(cat+'-'+i); }
+function renderJobs(cat){
+  const data=JOBS[cat]; currentCat=cat;
+  const list=(data&&data.jobs)||[];
+  $('jobsTitle').textContent=data?data.label:'Jobs';
+  $('jobsCount').textContent=list.length?(list.length+(list.length===1?' role':' roles')+' open right now'):'No roles listed yet';
+  $('jobsBody').innerHTML=list.length?list.map((j,i)=>{
+    const id=jobId(cat,i,j), done=applied.includes(id);
+    const chips=[j.mode,j.type,j.level,j.location].filter(Boolean).map(c=>'<span class="chip">'+esc(c)+'</span>').join('');
+    const skills=(j.skills||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+    const btn=done?'<span class="applybtn done">Applied ✓</span>':'<button class="applybtn" type="button" data-apply="'+esc(id)+'" data-url="'+esc(j.applyUrl||'')+'">'+(user?'Apply now':'Log in to apply')+'</button>';
+    return '<article class="listing"><h3>'+esc(j.title)+'</h3><p class="co">'+esc(j.company)+'</p><div class="chips">'+chips+'</div><p class="sum">'+esc(j.summary)+'</p>'+(skills?'<div class="tags">'+skills+'</div>':'')+'<div class="listing-foot"><small>'+esc(j.posted||'')+'</small>'+btn+'</div></article>';
+  }).join(''):'<p class="emptyjobs">There are no roles in this category right now. Please check back soon.</p>';
+  $('jobsBody').scrollTop=0;
+}
+function openJobs(cat,trigger){ lastTrigger=trigger; renderJobs(cat); openDlg(jobsDlg); }
+function doApply(id,url){
+  if(!applied.includes(id)){ applied.push(id); store.set('cc_applied',applied); }
+  if(url) window.open(url,'_blank','noopener');
+  if(jobsDlg.open) renderJobs(currentCat);
+}
+$('jobsBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-apply]'); if(!b) return;
+  const id=b.dataset.apply, url=b.dataset.url;
+  if(!user){ pendingApply={id,url}; showAuth('login','Log in or create an account to apply for this role.'); return; }
+  doApply(id,url);
+});
+
+/* job cards */
+document.querySelectorAll('.job[data-cat]').forEach(card=>{
+  const cat=card.dataset.cat, n=((JOBS[cat]||{}).jobs||[]).length;
+  const foot=card.querySelector('.job-foot');
+  if(foot){
+    const label=n?(n+' open '+(n===1?'role':'roles')):'View roles';
+    foot.querySelector('.arrow').insertAdjacentHTML('beforebegin','<span class="jobcount">'+label+'</span>');
+    foot.querySelector('b').style.fontWeight='500';
+  }
+  card.setAttribute('aria-label','Open available '+((JOBS[cat]||{}).label||cat)+' jobs');
+  card.addEventListener('click',()=>openJobs(cat,card));
+  card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openJobs(cat,card); } });
+});
+jobsDlg.addEventListener('close',()=>{ if(lastTrigger) lastTrigger.focus({preventScroll:true}); });
+
+renderAuth();
+})();
+</script>
+</body></html>
